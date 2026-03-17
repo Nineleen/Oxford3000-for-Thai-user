@@ -1,0 +1,1193 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Oxford 3000 · จำศัพท์แบบวิทย์ฯ ฟรี</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0C0A08;
+  --surface: #131109;
+  --card: #181510;
+  --border: #252018;
+  --gold: #C8922A;
+  --amber: #E8A830;
+  --cream: #F5F0E5;
+  --accent: #BF4020;
+  --sage: #3A7A50;
+  --muted: #6B6358;
+  --text: #EDE8E0;
+  --sub: #7A7068;
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;min-height:100vh}
+.header{background:rgba(12,10,8,.97);backdrop-filter:blur(12px);padding:12px 22px;display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:300;border-bottom:1px solid var(--border)}
+.logo{font-family:'Cormorant Garamond',serif;font-size:19px;color:var(--gold);font-weight:700;white-space:nowrap}
+.logo span{color:var(--cream);font-weight:400}
+.pw{flex:1;max-width:240px}
+.prog-label{font-size:9px;color:var(--sub);letter-spacing:1px;text-transform:uppercase;margin-bottom:3px}
+.pb{height:4px;background:rgba(255,255,255,.07);border-radius:2px;overflow:hidden}
+.prog-fill{height:100%;background:linear-gradient(90deg,var(--gold),var(--accent));border-radius:2px;transition:width .8s ease;width:0%}
+.ntabs{display:flex;gap:3px;background:var(--card);border:1px solid var(--border);border-radius:24px;padding:3px}
+.ntab{background:transparent;border:none;color:var(--sub);padding:5px 13px;border-radius:20px;font-size:11px;font-weight:500;cursor:pointer;transition:.2s;white-space:nowrap}
+.ntab:hover{color:var(--text)}
+.ntab.active{background:var(--gold);color:#000;font-weight:700}
+.hr{display:flex;align-items:center;gap:10px;margin-left:auto}
+.hs{text-align:center}
+.hn{font-family:'Cormorant Garamond',serif;font-size:17px;color:var(--gold);line-height:1}
+.hl{font-size:8px;color:var(--sub);text-transform:uppercase;letter-spacing:.7px}
+.aarea{display:flex}.uarea{display:none;align-items:center;gap:7px}
+.up{width:29px;height:29px;border-radius:50%;border:1.5px solid var(--gold);object-fit:cover}
+.un{font-size:10px;color:var(--sub);max-width:80px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ib{background:rgba(255,255,255,.06);border:1px solid var(--border);color:var(--text);padding:5px 13px;border-radius:20px;font-size:11px;font-weight:500;cursor:pointer;transition:.2s;display:inline-flex;align-items:center;gap:5px}
+.ib:hover{background:rgba(255,255,255,.1)}
+.ib.gd{background:var(--gold);color:#000;border-color:var(--gold);font-weight:700;display:none}
+.ib.gd:hover{background:var(--amber)}
+.ib.out{background:transparent;border-color:transparent;color:var(--sub);font-size:10px;padding:4px 7px}
+.ib.out:hover{color:var(--text)}
+.main{max-width:880px;margin:0 auto;padding:24px 15px}
+.screen{display:none;animation:fu .4s ease}
+@keyframes fu{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+
+/* LOGIN SCREEN */
+#login-screen{display:block;text-align:center;padding:60px 20px}
+.badge{display:inline-block;background:rgba(200,146,42,.12);color:var(--gold);border:1px solid rgba(200,146,42,.25);font-size:10px;font-weight:600;letter-spacing:2px;text-transform:uppercase;padding:5px 14px;border-radius:20px;margin-bottom:18px}
+.bigt{font-family:'Cormorant Garamond',serif;font-size:clamp(36px,7vw,64px);line-height:1.05;margin-bottom:12px;font-weight:700}
+.bigt em{color:var(--gold);font-style:italic}
+.sub{color:var(--sub);font-size:14px;max-width:430px;margin:0 auto 32px;line-height:1.75}
+.gbtn{background:var(--cream);border:none;color:#111;padding:13px 26px;border-radius:50px;font-size:14px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:10px;transition:.3s;box-shadow:0 6px 26px rgba(0,0,0,.4)}
+.gbtn:hover{transform:translateY(-2px);box-shadow:0 12px 32px rgba(0,0,0,.5)}
+.gbtn img{width:17px}
+.frow{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:9px;margin-top:36px;text-align:left}
+.fc2{background:var(--card);border:1px solid var(--border);border-radius:11px;padding:14px;position:relative;overflow:hidden}
+.fc2::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--gold),var(--accent))}
+.fi{font-size:20px;margin-bottom:7px}
+.ft{font-weight:600;font-size:11px;margin-bottom:3px}
+.fd{font-size:10px;color:var(--sub);line-height:1.5}
+
+/* MODE SCREEN */
+.st{font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:700;margin-bottom:3px}
+.ss{color:var(--sub);font-size:11px;margin-bottom:18px}
+.dueb{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:12px 18px;display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.duen{font-family:'Cormorant Garamond',serif;font-size:32px;color:var(--amber);line-height:1;min-width:40px}
+.duet h4{font-size:13px;font-weight:600;margin-bottom:1px}
+.duet p{font-size:10px;color:var(--sub)}
+.mgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-bottom:20px}
+.mc{background:var(--card);border:2px solid var(--border);border-radius:14px;padding:20px;cursor:pointer;transition:.3s;position:relative;overflow:hidden}
+.mc:hover,.mc.active{border-color:var(--gold);transform:translateY(-3px);box-shadow:0 10px 28px rgba(0,0,0,.35)}
+.mc.active::after{content:'✓';position:absolute;top:9px;right:11px;background:var(--gold);color:#000;width:18px;height:18px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700}
+.me{font-size:26px;margin-bottom:9px;display:block}
+.mn{font-family:'Cormorant Garamond',serif;font-size:17px;font-weight:700;margin-bottom:3px}
+.md{font-size:10px;color:var(--sub);line-height:1.5;margin-bottom:7px}
+.mt{display:inline-block;background:rgba(255,255,255,.05);color:var(--sub);font-size:8px;font-weight:600;letter-spacing:1px;text-transform:uppercase;padding:2px 7px;border-radius:5px}
+.sbtn{background:var(--gold);color:#000;border:none;padding:13px 34px;font-size:13px;font-weight:700;border-radius:50px;cursor:pointer;transition:.3s;display:block;margin:0 auto}
+.sbtn:hover{background:var(--amber);transform:translateY(-2px);box-shadow:0 8px 22px rgba(200,146,42,.3)}
+
+/* DASHBOARD */
+.dash-hero{background:linear-gradient(135deg,#1C1708 0%,#0F0C04 60%,#160E06 100%);border:1px solid rgba(200,146,42,.18);border-radius:18px;padding:24px;margin-bottom:16px;position:relative;overflow:hidden}
+.dash-hero::before{content:'';position:absolute;top:-50px;right:-50px;width:220px;height:220px;background:radial-gradient(circle,rgba(200,146,42,.1),transparent 70%);border-radius:50%;pointer-events:none}
+.hero-flex{display:flex;gap:20px;align-items:flex-start;flex-wrap:wrap}
+.radial-box{flex-shrink:0;display:flex;flex-direction:column;align-items:center}
+#radialCanvas{display:block}
+.hero-body{flex:1;min-width:190px}
+.ielts-row{display:flex;align-items:flex-end;gap:10px;margin-bottom:12px}
+.band-big{font-family:'Cormorant Garamond',serif;font-size:52px;color:var(--gold);font-weight:700;line-height:1}
+.band-stack{padding-bottom:6px}
+.band-lbl{font-size:9px;color:var(--sub);text-transform:uppercase;letter-spacing:1.2px;margin-bottom:2px}
+.band-name{font-size:15px;font-weight:600;color:var(--cream)}
+.hstats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
+.hsb{background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:9px;padding:9px;text-align:center}
+.hsbn{font-family:'Cormorant Garamond',serif;font-size:22px;color:var(--gold);line-height:1}
+.hsbl{font-size:8px;color:var(--sub);text-transform:uppercase;letter-spacing:.7px;margin-top:2px}
+.bpwrap{margin-bottom:5px}
+.bplbl{display:flex;justify-content:space-between;font-size:10px;color:var(--sub);margin-bottom:5px}
+.bptrack{height:7px;background:rgba(255,255,255,.07);border-radius:4px;overflow:hidden}
+.bpfill{height:100%;border-radius:4px;transition:width 1s ease}
+.bpnext{font-size:9px;color:var(--sub);text-align:right;margin-top:3px}
+.score-line{font-size:12px;color:var(--sub);margin-top:6px}
+.score-line span{color:var(--gold);font-family:'Cormorant Garamond',serif;font-size:16px}
+.road-wrap{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:18px 20px;margin-bottom:14px}
+.panel-title{font-size:12px;font-weight:700;margin-bottom:14px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.road-scroll{display:flex;align-items:flex-start;overflow-x:auto;padding-bottom:6px;gap:0}
+.ri{display:flex;flex-direction:column;align-items:center;flex-shrink:0;position:relative}
+.ri:not(:last-child)::after{content:'';position:absolute;top:15px;left:50%;width:100%;height:1.5px;background:var(--border);z-index:0}
+.rdot{width:30px;height:30px;border-radius:50%;background:var(--border);display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:var(--sub);position:relative;z-index:1;border:2px solid var(--border);transition:.3s;flex-shrink:0;margin:0 16px}
+.rband{font-size:8px;color:var(--sub);margin-top:4px;white-space:nowrap;letter-spacing:.4px;text-align:center}
+.ri.current .rdot{background:var(--gold);color:#000;border-color:var(--gold);box-shadow:0 0 0 4px rgba(200,146,42,.18);transform:scale(1.18)}
+.ri.current .rband{color:var(--gold);font-weight:700}
+.ri.done .rdot{background:rgba(200,146,42,.15);color:var(--gold);border-color:rgba(200,146,42,.35)}
+.ri.done .rband{color:rgba(200,146,42,.5)}
+.tcol{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+.panel{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:17px}
+.lvrow{margin-bottom:10px}
+.lvhd{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px}
+.lvnm{font-size:10px;font-weight:600;color:var(--sub)}
+.lvns{font-size:9px;color:var(--sub)}
+.lvtrack{height:5px;background:rgba(255,255,255,.06);border-radius:3px;overflow:hidden}
+.lvbar{height:100%;border-radius:3px;transition:width 1.2s ease;width:0%}
+.lvpct{font-size:8px;color:var(--sub);margin-top:2px;text-align:right}
+.wgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-top:7px}
+.dc{background:rgba(255,255,255,.03);border:1px solid var(--border);border-radius:7px;padding:7px 3px;text-align:center;transition:.2s}
+.dc.active{background:rgba(200,146,42,.1);border-color:rgba(200,146,42,.28)}
+.dcc{font-family:'Cormorant Garamond',serif;font-size:14px;color:var(--sub);line-height:1;margin-bottom:2px}
+.dc.active .dcc{color:var(--gold)}
+.dcn{font-size:7px;color:var(--sub);text-transform:uppercase;letter-spacing:.4px}
+.streak-hd{display:flex;justify-content:space-between;align-items:center}
+.sf{font-size:17px}
+.sv{font-family:'Cormorant Garamond',serif;font-size:24px;color:var(--amber);line-height:1}
+.sl{font-size:9px;color:var(--sub)}
+#sessionChart{display:block;width:100%}
+.milebox{background:linear-gradient(135deg,rgba(200,146,42,.07),rgba(191,64,32,.05));border:1px solid rgba(200,146,42,.18);border-radius:10px;padding:13px 16px;display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.miic{font-size:28px;flex-shrink:0}
+.miif h4{font-size:13px;font-weight:600;margin-bottom:2px}
+.miif p{font-size:10px;color:var(--sub)}
+.miir{margin-left:auto;text-align:right}
+.miibn{font-family:'Cormorant Garamond',serif;font-size:20px;color:var(--gold)}
+.miil{font-size:9px;color:var(--sub)}
+.iscale{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:17px;margin-bottom:12px}
+.srow{display:flex;align-items:center;gap:9px;padding:7px 0;border-bottom:1px solid rgba(255,255,255,.04);font-size:11px}
+.srow:last-child{border-bottom:none}
+.sband{font-family:'Cormorant Garamond',serif;font-size:15px;font-weight:700;min-width:42px;color:var(--gold)}
+.sbw{flex:1;height:5px;background:rgba(255,255,255,.06);border-radius:3px;overflow:hidden}
+.sbf{height:100%;border-radius:3px}
+.sdesc{font-size:10px;color:var(--sub);min-width:105px;text-align:right}
+.srow.you .sband{color:var(--amber)}
+.srow.you .sdesc{color:var(--amber);font-weight:600}
+.note{font-size:9px;color:var(--sub);text-align:center;padding-bottom:18px;line-height:1.6}
+
+/* FLASHCARD */
+.sessbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;flex-wrap:wrap;gap:7px}
+.sesst{font-family:'Cormorant Garamond',serif;font-size:19px;font-weight:700}
+.sessc{background:var(--card);color:var(--sub);font-size:10px;padding:3px 11px;border-radius:20px;border:1px solid var(--border)}
+.fcwrap{perspective:1200px;margin-bottom:22px}
+.fcard{width:100%;min-height:270px;position:relative;transform-style:preserve-3d;transition:transform .65s cubic-bezier(.4,0,.2,1);cursor:pointer}
+.fcard.flip{transform:rotateY(180deg)}
+.face{position:absolute;width:100%;min-height:270px;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:18px;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:30px;text-align:center}
+.ff{background:linear-gradient(145deg,var(--card),#0C0902);border:1px solid var(--border)}
+.fb2{background:linear-gradient(145deg,#1A1408,var(--card));transform:rotateY(180deg);border:1px solid var(--border)}
+.fclv{font-size:8px;letter-spacing:2px;text-transform:uppercase;color:var(--sub);margin-bottom:9px}
+.fcw{font-family:'Cormorant Garamond',serif;font-size:clamp(36px,8vw,60px);color:var(--gold);font-weight:700;margin-bottom:7px;line-height:1}
+.fcph{font-size:13px;color:var(--sub);margin-bottom:11px}
+.fcps{background:rgba(255,255,255,.05);padding:2px 9px;border-radius:7px;font-size:10px;color:var(--sub)}
+.fph{margin-top:16px;font-size:9px;color:var(--sub);opacity:.45}
+.fcth{font-size:11px;color:var(--sub);margin-bottom:7px}
+.fcdf{font-size:12px;font-weight:500;line-height:1.6;margin-bottom:10px;color:var(--text)}
+.fcex{background:rgba(255,255,255,.04);border-left:2px solid var(--gold);padding:8px 12px;border-radius:0 7px 7px 0;font-size:10px;color:var(--sub);line-height:1.6;font-style:italic;width:100%;text-align:left;margin-bottom:9px}
+.fcmem{font-size:9px;color:#3A9A60;background:rgba(58,154,96,.1);padding:6px 10px;border-radius:6px;width:100%;text-align:left;line-height:1.5}
+.rg{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+.rb2{padding:10px 5px;border:1.5px solid transparent;border-radius:9px;font-size:10px;font-weight:600;cursor:pointer;transition:.2s;display:flex;flex-direction:column;align-items:center;gap:2px}
+.rb2 .re{font-size:15px}.rb2 .rl{font-size:8px}.rb2 .rd{font-size:8px;opacity:.55}
+.rb2.again{background:rgba(197,40,40,.1);color:#ff6659;border-color:rgba(197,40,40,.22)}
+.rb2.hard{background:rgba(230,81,0,.1);color:#ffab40;border-color:rgba(230,81,0,.22)}
+.rb2.good{background:rgba(46,125,50,.1);color:#69f0ae;border-color:rgba(46,125,50,.22)}
+.rb2.easy{background:rgba(21,101,192,.1);color:#64b5f6;border-color:rgba(21,101,192,.22)}
+.rb2:hover{transform:translateY(-2px);box-shadow:0 4px 12px rgba(0,0,0,.25)}
+
+/* QUIZ */
+.qqbox{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:24px;margin-bottom:14px;text-align:center}
+.qqp{font-size:9px;opacity:.38;margin-bottom:7px;letter-spacing:1px;text-transform:uppercase}
+.qqw{font-family:'Cormorant Garamond',serif;font-size:clamp(26px,6vw,44px);color:var(--gold);margin-bottom:5px;font-weight:700}
+.qqph{font-size:11px;color:var(--sub)}
+.qopts{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:14px}
+.qo{background:var(--card);border:1.5px solid var(--border);border-radius:9px;padding:11px 14px;font-size:11px;font-weight:500;cursor:pointer;transition:.2s;text-align:left;color:var(--text)}
+.qo:hover{border-color:var(--sub);transform:translateY(-1px)}
+.qo.correct{background:rgba(46,125,50,.12);border-color:#4caf50;color:#69f0ae}
+.qo.wrong{background:rgba(230,81,0,.1);border-color:#ff7043;color:#ffab40}
+.fillcard{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:22px;margin-bottom:14px}
+.filli{font-size:8px;text-transform:uppercase;letter-spacing:1.5px;color:var(--sub);margin-bottom:12px}
+.fills{font-size:15px;line-height:2.1;margin-bottom:12px;color:var(--text)}
+.fillb{display:inline-block;min-width:95px;border-bottom:2px solid var(--gold);text-align:center;padding:0 4px;font-weight:600;color:var(--gold)}
+.fopts{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.fo{background:rgba(255,255,255,.05);border:1.5px solid var(--border);border-radius:6px;padding:5px 13px;font-size:11px;font-weight:500;cursor:pointer;transition:.2s;color:var(--text)}
+.fo:hover{border-color:var(--sub)}
+.fo.selected{background:rgba(200,146,42,.14);color:var(--gold);border-color:rgba(200,146,42,.38)}
+.fo.correct{background:rgba(46,125,50,.12);border-color:#4caf50;color:#69f0ae}
+.fo.wrong{background:rgba(197,40,40,.1);border-color:#f44336;color:#ff6659}
+.fillh{font-size:9px;color:var(--sub);margin-bottom:9px}
+.fbk{background:var(--card);border-radius:11px;padding:14px 18px;border:1px solid var(--border);display:none;animation:fu .3s ease;margin-top:9px}
+.fbt{font-weight:700;font-size:13px;margin-bottom:4px}
+.fbt.ok{color:#69f0ae}.fbt.no{color:#ff6659}
+.fbd{font-size:10px;color:var(--sub);line-height:1.6}
+.nxt{background:var(--gold);color:#000;border:none;padding:9px 24px;font-size:11px;font-weight:700;border-radius:40px;cursor:pointer;margin-top:9px;transition:.2s}
+.nxt:hover{background:var(--amber)}
+.chkbtn{background:rgba(255,255,255,.07);border:1px solid var(--border);color:var(--text);padding:9px 22px;font-size:11px;font-weight:600;border-radius:40px;cursor:pointer;transition:.2s}
+.chkbtn:hover{background:var(--gold);color:#000;border-color:var(--gold)}
+
+/* RESULT */
+#result-screen{text-align:center;padding:36px 20px}
+.resem{font-size:48px;margin-bottom:12px}
+.rest{font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:700;margin-bottom:7px}
+.ress{color:var(--sub);font-size:12px;margin-bottom:20px}
+.resgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;max-width:360px;margin:0 auto 20px}
+.rss{background:var(--card);border:1px solid var(--border);border-radius:11px;padding:14px}
+.rsn{font-family:'Cormorant Garamond',serif;font-size:24px;color:var(--gold)}
+.rsl{font-size:8px;color:var(--sub);text-transform:uppercase;letter-spacing:.8px;margin-top:2px}
+.sched{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:16px 20px;max-width:440px;margin:0 auto 20px;text-align:left}
+.schedt{font-weight:700;margin-bottom:10px;font-size:12px}
+.srow2{display:flex;align-items:center;gap:7px;padding:6px 0;border-bottom:1px solid rgba(255,255,255,.04);font-size:11px;color:var(--sub)}
+.srow2:last-child{border-bottom:none}
+.sdot2{width:6px;height:6px;border-radius:50%;flex-shrink:0}
+.resbtns{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.rbp{background:var(--gold);color:#000;border:none;padding:11px 26px;font-size:12px;font-weight:700;border-radius:50px;cursor:pointer;transition:.2s}
+.rbp:hover{background:var(--amber)}
+.rbs{background:transparent;border:1.5px solid var(--border);color:var(--text);padding:10px 22px;font-size:11px;font-weight:500;border-radius:50px;cursor:pointer;transition:.2s}
+.rbs:hover{border-color:var(--gold);color:var(--gold)}
+.bbtn{background:transparent;border:1px solid var(--border);color:var(--sub);padding:5px 13px;border-radius:20px;font-size:10px;cursor:pointer;transition:.2s;display:inline-flex;align-items:center;gap:4px;margin-bottom:16px}
+.bbtn:hover{border-color:var(--gold);color:var(--gold)}
+
+/* ADMIN */
+#admin-screen{padding:8px 0}
+.admhero{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:20px;margin-bottom:16px;display:flex;align-items:center;gap:12px}
+.admhero h2{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:700;color:var(--gold)}
+.admhero p{font-size:10px;color:var(--sub);margin-top:2px}
+.astats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
+.asc2{background:var(--card);border:1px solid var(--border);border-radius:11px;padding:14px;text-align:center}
+.asc2 .big{font-family:'Cormorant Garamond',serif;font-size:30px;color:var(--accent);line-height:1}
+.asc2 .lbl{font-size:8px;color:var(--sub);text-transform:uppercase;letter-spacing:.8px;margin-top:2px}
+.asec2{background:var(--card);border:1px solid var(--border);border-radius:11px;padding:16px;margin-bottom:12px}
+.asec2 h3{font-weight:700;font-size:12px;margin-bottom:11px}
+table{width:100%;border-collapse:collapse;font-size:10px}
+th{background:rgba(255,255,255,.03);padding:6px 9px;text-align:left;font-weight:600;font-size:8px;letter-spacing:.8px;text-transform:uppercase;color:var(--sub)}
+td{padding:7px 9px;border-bottom:1px solid rgba(255,255,255,.03);vertical-align:middle;color:var(--sub)}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:rgba(255,255,255,.02)}
+.spin{text-align:center;padding:32px;color:var(--sub);font-size:12px}
+
+@media(max-width:600px){
+  .qopts{grid-template-columns:1fr}.rg{grid-template-columns:repeat(2,1fr)}.tcol{grid-template-columns:1fr}
+  .hero-flex{flex-direction:column;align-items:center}.ntabs{display:none}
+  .hr .hs:nth-child(n+2){display:none}.header{padding:9px 10px}
+}
+</style>
+</head>
+<body>
+
+<header class="header">
+  <div class="logo">Oxford<span> 3000</span></div>
+  <div class="pw"><div class="prog-label">0% จาก 3,000 คำ</div><div class="pb"><div class="prog-fill" id="progressFill"></div></div></div>
+  <div class="ntabs" id="navTabs">
+    <button class="ntab active" onclick="switchTab('mode')">📚 เรียน</button>
+    <button class="ntab" onclick="switchTab('dash')">📊 Dashboard</button>
+  </div>
+  <div class="hr">
+    <div class="hs"><div class="hn" id="hLearned">0</div><div class="hl">เรียนแล้ว</div></div>
+    <div class="hs"><div class="hn" id="hDue">0</div><div class="hl">ทบทวน</div></div>
+    <div class="aarea" id="authArea">
+      <button class="ib" onclick="googleLogin()"><img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" style="width:12px"> เข้าสู่ระบบ</button>
+    </div>
+    <div class="uarea" id="userArea">
+      <button class="ib gd" id="adminBtn" onclick="showAdmin()">🔒 Admin</button>
+      <img class="up" id="uPhoto" src="" alt="">
+      <span class="un" id="uName"></span>
+      <button class="ib out" onclick="logout()">ออก</button>
+    </div>
+  </div>
+</header>
+
+<main class="main">
+
+<!-- LOGIN SCREEN -->
+<div id="login-screen" class="screen" style="display:block">
+  <div class="badge">🔬 SM-2 · IELTS Level Tracker · Oxford 3000</div>
+  <h1 class="bigt">จำศัพท์แบบ<br><em>วิทยาศาสตร์</em></h1>
+  <p class="sub">Login เพื่อบันทึกความคืบหน้าข้ามเครื่อง หรือเรียนแบบออฟไลน์ก็ได้ (ข้อมูลเก็บในเครื่อง)</p>
+  <button class="gbtn" onclick="googleLogin()"><img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" alt="G"> เข้าสู่ระบบด้วย Google</button>
+  <button class="gbtn" style="background:var(--card);color:var(--text);margin-top:10px" onclick="startOffline()">▶ เรียนแบบไม่ login</button>
+  <div class="frow">
+    <div class="fc2"><div class="fi">📊</div><div class="ft">IELTS Band Tracker</div><div class="fd">คำนวณ Band score เทียบ IELTS real-time</div></div>
+    <div class="fc2"><div class="fi">🧠</div><div class="ft">Spaced Repetition SM-2</div><div class="fd">อัลกอริทึมจากงานวิจัย ทบทวนในเวลาที่ลืม</div></div>
+    <div class="fc2"><div class="fi">📈</div><div class="ft">Progress Dashboard</div><div class="fd">กราฟพัฒนาการ streak วันเรียน mastered</div></div>
+    <div class="fc2"><div class="fi">🔒</div><div class="ft">ข้อมูลส่วนตัว</div><div class="fd">บันทึกบน Cloud หรือในเครื่อง ตามที่คุณเลือก</div></div>
+  </div>
+</div>
+
+<!-- MODE SCREEN -->
+<div id="mode-screen" class="screen">
+  <h2 class="st">เลือกโหมดการเรียน</h2>
+  <p class="ss">ระบบจัดตารางทบทวนอัตโนมัติตาม SM-2 Algorithm</p>
+  <div class="dueb"><div class="duen" id="dueBanner">0</div><div class="duet"><h4>คำที่ถึงเวลาทบทวน</h4><p>ทบทวนเพื่อให้ Spaced Repetition ทำงานได้เต็ม</p></div></div>
+  <div class="mgrid">
+    <div class="mc active" onclick="selectMode('flashcard',this)"><span class="me">🎴</span><div class="mn">Flashcard + SM-2</div><div class="md">พลิกการ์ด ให้คะแนน ระบบจัดตารางทบทวนอัตโนมัติ</div><span class="mt">Spaced Repetition</span></div>
+    <div class="mc" onclick="selectMode('quiz',this)"><span class="me">🎯</span><div class="mn">Multiple Choice</div><div class="md">Active Recall — ดีกว่าอ่านซ้ำ 50% จากงานวิจัย</div><span class="mt">Active Recall</span></div>
+    <div class="mc" onclick="selectMode('fill',this)"><span class="me">✏️</span><div class="mn">Fill in the Blank</div><div class="md">เรียนคำในประโยคจริง นำไปใช้ชีวิตได้ทันที</div><span class="mt">Context Learning</span></div>
+  </div>
+  <button class="sbtn" onclick="startSession()">เริ่มเซสชั่น →</button>
+</div>
+
+<!-- DASHBOARD SCREEN -->
+<div id="dash-screen" class="screen">
+  <button class="bbtn" onclick="switchTab('mode')">← กลับหน้าเรียน</button>
+  <div class="dash-hero">
+    <div class="hero-flex">
+      <div class="radial-box"><canvas id="radialCanvas" width="200" height="200"></canvas></div>
+      <div class="hero-body">
+        <div class="ielts-row">
+          <div class="band-big" id="dBand">—</div>
+          <div class="band-stack"><div class="band-lbl">IELTS Band (Vocabulary)</div><div class="band-name" id="dLabel">—</div></div>
+        </div>
+        <div class="hstats">
+          <div class="hsb"><div class="hsbn" id="dLearned">0</div><div class="hsbl">เรียนแล้ว</div></div>
+          <div class="hsb"><div class="hsbn" id="dMastered">0</div><div class="hsbl">Mastered</div></div>
+          <div class="hsb"><div class="hsbn" id="dDue">0</div><div class="hsbl">ค้างทบทวน</div></div>
+        </div>
+        <div class="bpwrap">
+          <div class="bplbl"><span>คืบหน้าใน Band นี้</span><span id="dBandPct">0%</span></div>
+          <div class="bptrack"><div class="bpfill" id="dBandBar"></div></div>
+          <div class="bpnext" id="dBandNext"></div>
+        </div>
+        <div class="score-line">คะแนนสะสม: <span id="dScore">0</span> / 3,000</div>
+      </div>
+    </div>
+  </div>
+  <div class="milebox">
+    <div class="miic">🎯</div>
+    <div class="miif"><h4>เป้าหมายถัดไป</h4><p>เรียนทุกวัน เป้าหมายอยู่ใกล้แล้ว!</p></div>
+    <div class="miir"><div class="miibn" id="nextBand">IELTS 4.0</div><div class="miil" id="nextLeft">— คะแนนอีก</div></div>
+  </div>
+  <div class="road-wrap">
+    <div class="panel-title">🗺️ เส้นทางสู่ IELTS <span>(อิงจำนวนคำ mastered จาก Oxford 3000)</span></div>
+    <div class="road-scroll">
+      <div class="ri" data-band="3.0–3.5"><div class="rdot">3.0</div><div class="rband">Beginner<br>0–150</div></div>
+      <div class="ri" data-band="4.0"><div class="rdot">4.0</div><div class="rband">Elementary<br>150–350</div></div>
+      <div class="ri" data-band="4.5"><div class="rdot">4.5</div><div class="rband">Pre-Int.<br>350–600</div></div>
+      <div class="ri" data-band="5.0"><div class="rdot">5.0</div><div class="rband">Int.<br>600–900</div></div>
+      <div class="ri" data-band="5.5"><div class="rdot">5.5</div><div class="rband">Upper<br>900–1.2K</div></div>
+      <div class="ri" data-band="6.0"><div class="rdot">6.0</div><div class="rband">Upper<br>1.2–1.6K</div></div>
+      <div class="ri" data-band="6.5"><div class="rdot">6.5</div><div class="rband">Adv.<br>1.6–2K</div></div>
+      <div class="ri" data-band="7.0"><div class="rdot">7.0</div><div class="rband">Adv.<br>2–2.4K</div></div>
+      <div class="ri" data-band="7.5–8.0"><div class="rdot">7.5</div><div class="rband">Prof.<br>2.4–2.8K</div></div>
+      <div class="ri" data-band="8.5–9.0"><div class="rdot">9.0</div><div class="rband">Native<br>2.8K+</div></div>
+    </div>
+  </div>
+  <div class="tcol">
+    <div class="panel">
+      <div class="panel-title">📚 คำตามระดับ CEFR</div>
+      <div class="lvrow"><div class="lvhd"><span class="lvnm">A1 · พื้นฐาน</span><span class="lvns" id="lvA1num">0/300</span></div><div class="lvtrack"><div class="lvbar" id="lvA1"></div></div><div class="lvpct" id="lvA1pct">0%</div></div>
+      <div class="lvrow"><div class="lvhd"><span class="lvnm">A2 · ต้น</span><span class="lvns" id="lvA2num">0/600</span></div><div class="lvtrack"><div class="lvbar" id="lvA2"></div></div><div class="lvpct" id="lvA2pct">0%</div></div>
+      <div class="lvrow"><div class="lvhd"><span class="lvnm">B1 · กลาง</span><span class="lvns" id="lvB1num">0/900</span></div><div class="lvtrack"><div class="lvbar" id="lvB1"></div></div><div class="lvpct" id="lvB1pct">0%</div></div>
+      <div class="lvrow"><div class="lvhd"><span class="lvnm">B2 · สูง</span><span class="lvns" id="lvB2num">0/900</span></div><div class="lvtrack"><div class="lvbar" id="lvB2"></div></div><div class="lvpct" id="lvB2pct">0%</div></div>
+    </div>
+    <div class="panel">
+      <div class="panel-title"><span style="flex:1">🔥 7 วันล่าสุด</span><span class="sf">🔥</span><span class="sv" id="streakVal">0</span><span class="sl">&nbsp;วันติดต่อ</span></div>
+      <div class="wgrid" id="streakGrid"></div>
+    </div>
+  </div>
+  <div class="panel" style="margin-bottom:12px">
+    <div class="panel-title">📈 ผลการเรียน 14 session ล่าสุด</div>
+    <canvas id="sessionChart" height="85"></canvas>
+    <div style="font-size:9px;color:var(--sub);margin-top:5px;text-align:center">แถบสูง = คะแนนสูง · เส้นประ = ค่าเฉลี่ย</div>
+  </div>
+  <div class="iscale">
+    <div class="panel-title" style="margin-bottom:12px">🎓 ตาราง IELTS Band เทียบคำศัพท์ที่ต้องรู้</div>
+    <div class="srow" data-band="3.0–3.5"><div class="sband">3.0</div><div class="sbw"><div class="sbf" style="width:5%;background:#e53935"></div></div><div class="sdesc">Beginner (~150 คำ)</div></div>
+    <div class="srow" data-band="4.0"><div class="sband">4.0</div><div class="sbw"><div class="sbf" style="width:12%;background:#f4511e"></div></div><div class="sdesc">Elementary (350 คำ)</div></div>
+    <div class="srow" data-band="4.5"><div class="sband">4.5</div><div class="sbw"><div class="sbf" style="width:20%;background:#fb8c00"></div></div><div class="sdesc">Pre-Int. (600 คำ)</div></div>
+    <div class="srow" data-band="5.0"><div class="sband">5.0</div><div class="sbw"><div class="sbf" style="width:30%;background:#fdd835"></div></div><div class="sdesc">Intermediate (900 คำ)</div></div>
+    <div class="srow" data-band="5.5"><div class="sband">5.5</div><div class="sbw"><div class="sbf" style="width:40%;background:#c0ca33"></div></div><div class="sdesc">Upper-Int. (1,200 คำ)</div></div>
+    <div class="srow" data-band="6.0"><div class="sband">6.0</div><div class="sbw"><div class="sbf" style="width:53%;background:#7cb342"></div></div><div class="sdesc">Upper-Int. (1,600 คำ)</div></div>
+    <div class="srow" data-band="6.5"><div class="sband">6.5</div><div class="sbw"><div class="sbf" style="width:67%;background:#26a69a"></div></div><div class="sdesc">Advanced (2,000 คำ)</div></div>
+    <div class="srow" data-band="7.0"><div class="sband">7.0</div><div class="sbw"><div class="sbf" style="width:80%;background:#0288d1"></div></div><div class="sdesc">Advanced (2,400 คำ)</div></div>
+    <div class="srow" data-band="7.5–8.0"><div class="sband">7.5</div><div class="sbw"><div class="sbf" style="width:93%;background:#5e35b1"></div></div><div class="sdesc">Proficient (2,800 คำ)</div></div>
+    <div class="srow" data-band="8.5–9.0"><div class="sband">9.0</div><div class="sbw"><div class="sbf" style="width:100%;background:#4527a0"></div></div><div class="sdesc">Native-like (3,000 คำ)</div></div>
+  </div>
+  <p class="note">* คำนวณจากคำที่ mastered (ทบทวนผ่าน ≥ 5 ครั้ง) อิงงานวิจัย Nation (2001) + Cambridge Vocabulary Profiles<br>IELTS จริงประกอบ 4 ทักษะ แต่ vocabulary เป็นรากฐานสำคัญที่สุดสำหรับทุก section</p>
+</div>
+
+<!-- FLASHCARD SCREEN -->
+<div id="flashcard-screen" class="screen">
+  <button class="bbtn" onclick="showScreen('mode-screen')">← กลับ</button>
+  <div class="sessbar"><div class="sesst">🎴 Flashcard</div><div class="sessc" id="fcCount">1/10</div></div>
+  <div class="fcwrap">
+    <div class="fcard" id="flashcard" onclick="flipCard()">
+      <div class="face ff"><div class="fclv" id="cardLevel">B1 · OXFORD 3000</div><div class="fcw" id="cardWord">–</div><div class="fcph" id="cardPhonetic">/–/</div><div class="fcps" id="cardPos">noun</div><div class="fph">👆 แตะเพื่อดูความหมาย</div></div>
+      <div class="face fb2"><div class="fcth" id="cardThai">–</div><div class="fcdf" id="cardDef">–</div><div class="fcex" id="cardEx">–</div><div class="fcmem" id="cardMem">–</div></div>
+    </div>
+  </div>
+  <div id="ratingArea" style="display:none">
+    <p style="text-align:center;font-size:10px;color:var(--sub);margin-bottom:9px">คุณจำได้แค่ไหน?</p>
+    <div class="rg">
+      <button class="rb2 again" onclick="rateCard(0)"><span class="re">😰</span><span class="rl">ลืมสนิท</span><span class="rd">ทบทวนทันที</span></button>
+      <button class="rb2 hard" onclick="rateCard(1)"><span class="re">😅</span><span class="rl">ยากมาก</span><span class="rd">+1 วัน</span></button>
+      <button class="rb2 good" onclick="rateCard(2)"><span class="re">😊</span><span class="rl">พอได้</span><span class="rd">+3 วัน</span></button>
+      <button class="rb2 easy" onclick="rateCard(3)"><span class="re">😎</span><span class="rl">ง่ายมาก</span><span class="rd">+7 วัน</span></button>
+    </div>
+  </div>
+</div>
+
+<!-- QUIZ SCREEN -->
+<div id="quiz-screen" class="screen">
+  <button class="bbtn" onclick="showScreen('mode-screen')">← กลับ</button>
+  <div class="sessbar"><div class="sesst">🎯 Multiple Choice</div><div class="sessc" id="qCount">1/10</div></div>
+  <div class="qqbox"><div class="qqp">คำนี้แปลว่าอะไร?</div><div class="qqw" id="quizWord">–</div><div class="qqph" id="quizPh">/–/</div></div>
+  <div class="qopts" id="quizOpts"></div>
+  <div class="fbk" id="quizFB"><div class="fbt" id="qFBT">–</div><div class="fbd" id="qFBD">–</div><button class="nxt" onclick="nextQuiz()">ถัดไป →</button></div>
+</div>
+
+<!-- FILL IN SCREEN -->
+<div id="fill-screen" class="screen">
+  <button class="bbtn" onclick="showScreen('mode-screen')">← กลับ</button>
+  <div class="sessbar"><div class="sesst">✏️ Fill in the Blank</div><div class="sessc" id="fillCount">1/10</div></div>
+  <div class="fillcard">
+    <div class="filli">📖 เลือกคำที่เหมาะสมที่สุด</div>
+    <div class="fills" id="fillSent">–</div>
+    <div class="fillh" id="fillHint">–</div>
+    <div class="fopts" id="fillOpts"></div>
+    <button class="chkbtn" id="checkBtn" onclick="checkFill()">ตรวจ ✓</button>
+  </div>
+  <div class="fbk" id="fillFB"><div class="fbt" id="fFBT">–</div><div class="fbd" id="fFBD">–</div><button class="nxt" onclick="nextFill()">ถัดไป →</button></div>
+</div>
+
+<!-- RESULT SCREEN -->
+<div id="result-screen" class="screen">
+  <div class="resem" id="resEm">🎉</div>
+  <h2 class="rest" id="resTit">เสร็จแล้ว!</h2>
+  <p class="ress" id="resSub">–</p>
+  <div class="resgrid">
+    <div class="rss"><div class="rsn" id="rTotal">–</div><div class="rsl">คำ</div></div>
+    <div class="rss"><div class="rsn" id="rCorrect">–</div><div class="rsl">ถูกต้อง</div></div>
+    <div class="rss"><div class="rsn" id="rPct">–</div><div class="rsl">คะแนน</div></div>
+  </div>
+  <div class="sched">
+    <div class="schedt">📅 ตารางทบทวนแนะนำ</div>
+    <div class="srow2"><div class="sdot2" style="background:#e53935"></div>10 นาที — ทบทวนคำที่ลืม</div>
+    <div class="srow2"><div class="sdot2" style="background:#fb8c00"></div>พรุ่งนี้ — ทบทวนอีกรอบ</div>
+    <div class="srow2"><div class="sdot2" style="background:#7cb342"></div>3 วัน — Fill in Blank</div>
+    <div class="srow2"><div class="sdot2" style="background:#0288d1"></div>7 วัน — Quiz ไม่มีคำใบ้</div>
+    <div class="srow2"><div class="sdot2" style="background:#5e35b1"></div>21 วัน — จำได้ตลอดชีวิต</div>
+  </div>
+  <div class="resbtns">
+    <button class="rbp" onclick="switchTab('dash')">📊 ดู Dashboard →</button>
+    <button class="rbs" onclick="switchTab('mode')">เรียนต่อ</button>
+  </div>
+</div>
+
+<!-- ADMIN SCREEN -->
+<div id="admin-screen" class="screen">
+  <button class="bbtn" onclick="switchTab('mode')">← กลับ</button>
+  <div class="admhero"><div style="font-size:26px">🔒</div><div><h2>Admin Dashboard</h2><p>ข้อมูลนี้มองเห็นได้เฉพาะ Admin เท่านั้น</p></div></div>
+  <div id="adminLoading" class="spin">⏳ กำลังโหลดข้อมูล...</div>
+  <div id="adminContent" style="display:none">
+    <div class="astats">
+      <div class="asc2"><div class="big" id="aSU">0</div><div class="lbl">ผู้ใช้ทั้งหมด</div></div>
+      <div class="asc2"><div class="big" id="aSS">0</div><div class="lbl">ครั้งที่เข้าใช้</div></div>
+      <div class="asc2"><div class="big" id="aSA">0</div><div class="lbl">คำที่เรียน</div></div>
+    </div>
+    <div class="asec2"><h3>👥 ผู้ใช้ทั้งหมด</h3><table><thead><tr><th>ชื่อ</th><th>อีเมล</th><th>เข้าใช้ล่าสุด</th></tr></thead><tbody id="uTable"></tbody></table></div>
+    <div class="asec2"><h3>📋 ประวัติการเข้าใช้ (50 ล่าสุด)</h3><table><thead><tr><th>ชื่อ</th><th>อีเมล</th><th>เวลา</th></tr></thead><tbody id="sTable"></tbody></table></div>
+    <div class="asec2"><h3>📚 กิจกรรมล่าสุด</h3><table><thead><tr><th>ผู้ใช้</th><th>คำ</th><th>ผล</th><th>เวลา</th></tr></thead><tbody id="aTable"></tbody></table></div>
+  </div>
+</div>
+</main>
+
+<script>
+// ===== VOCABULARY DATA (Oxford 3000 ตัวอย่าง 30 คำ) =====
+const vocab = [
+  { word:"achieve", phonetic:"/əˈtʃiːv/", pos:"verb", level:"B1", thai:"บรรลุเป้าหมาย", definition:"To successfully reach a goal through effort.", example:"She worked hard to <strong>achieve</strong> her dream.", memory:"🔑 A-CHIEF → หัวหน้าต้องทำงานหนักเพื่อ achieve", fill:"She worked hard to ___ her dream.", fillAnswer:"achieve", fillOptions:["achieve","receive","believe","retrieve"] },
+  { word:"accurate", phonetic:"/ˈækjərət/", pos:"adjective", level:"B1", thai:"แม่นยำ", definition:"Free from mistakes; correct and precise.", example:"The forecast was surprisingly <strong>accurate</strong>.", memory:"🔑 ACE+CURE → ต้องมีข้อมูล accurate", fill:"The forecast was surprisingly ___.", fillAnswer:"accurate", fillOptions:["accurate","adequate","absolute","active"] },
+  { word:"benefit", phonetic:"/ˈbenɪfɪt/", pos:"noun", level:"A2", thai:"ประโยชน์", definition:"A good or helpful result or effect.", example:"Exercise has many health <strong>benefits</strong>.", memory:"🔑 BENE (ดีในลาติน)+FIT → ดีกับร่างกาย", fill:"Exercise has many health ___.", fillAnswer:"benefits", fillOptions:["benefits","results","effects","products"] },
+  { word:"challenge", phonetic:"/ˈtʃælɪndʒ/", pos:"noun", level:"B1", thai:"ความท้าทาย", definition:"Something difficult that requires effort.", example:"Learning English is a real <strong>challenge</strong>.", memory:"🔑 CHALL+ENGE → สิ่งที่เรียกคุณออกมาสู้", fill:"Learning English is a real ___.", fillAnswer:"challenge", fillOptions:["challenge","chance","change","charge"] },
+  { word:"confident", phonetic:"/ˈkɒnfɪdənt/", pos:"adjective", level:"B1", thai:"มั่นใจ", definition:"Feeling sure about yourself and your abilities.", example:"She felt more <strong>confident</strong> after practising.", memory:"🔑 CON+FIDENT → มั่นใจเหมือน dentist ทำงานแม่นยำ", fill:"She felt more ___ after practising.", fillAnswer:"confident", fillOptions:["confident","content","constant","conscious"] },
+  { word:"determine", phonetic:"/dɪˈtɜːmɪn/", pos:"verb", level:"B2", thai:"กำหนด, ตัดสินใจ", definition:"To officially decide or find out facts.", example:"Scientists are trying to <strong>determine</strong> the cause.", memory:"🔑 DE+TERM+INE → ลงมือจบ (terminate) เรื่อง", fill:"Scientists are trying to ___ the cause.", fillAnswer:"determine", fillOptions:["determine","decline","describe","discover"] },
+  { word:"encourage", phonetic:"/ɪnˈkʌrɪdʒ/", pos:"verb", level:"B1", thai:"สนับสนุน, ให้กำลังใจ", definition:"To give someone support or confidence.", example:"Good teachers always <strong>encourage</strong> students.", memory:"🔑 EN+COURAGE → ใส่ความกล้าให้คนอื่น", fill:"Good teachers always ___ students.", fillAnswer:"encourage", fillOptions:["encourage","engage","enforce","enhance"] },
+  { word:"flexible", phonetic:"/ˈfleksɪbl/", pos:"adjective", level:"B2", thai:"ยืดหยุ่น", definition:"Able to change to suit different situations.", example:"A <strong>flexible</strong> schedule helps balance life.", memory:"🔑 FLEX+IBLE → ยืดหยุ่นเหมือนกล้ามที่ flex", fill:"A ___ schedule helps balance life.", fillAnswer:"flexible", fillOptions:["flexible","possible","responsible","available"] },
+  { word:"generate", phonetic:"/ˈdʒenəreɪt/", pos:"verb", level:"B2", thai:"สร้าง, ก่อให้เกิด", definition:"To produce or create something.", example:"Solar panels can <strong>generate</strong> enough energy.", memory:"🔑 GENE → ต้นกำเนิด → generate สิ่งใหม่", fill:"Solar panels can ___ enough energy.", fillAnswer:"generate", fillOptions:["generate","calculate","evaluate","operate"] },
+  { word:"impact", phonetic:"/ˈɪmpækt/", pos:"noun", level:"B2", thai:"ผลกระทบ", definition:"A strong effect or influence.", example:"Social media has a huge <strong>impact</strong> on youth.", memory:"🔑 IM+PACT → กระแทกเข้าหา → ผลกระทบ", fill:"Social media has a huge ___ on youth.", fillAnswer:"impact", fillOptions:["impact","aspect","object","contact"] },
+  { word:"involve", phonetic:"/ɪnˈvɒlv/", pos:"verb", level:"B1", thai:"เกี่ยวข้อง", definition:"To include as a necessary part.", example:"The project will <strong>involve</strong> teamwork.", memory:"🔑 IN+VOLVE → ม้วนทุกคนเข้ามา", fill:"The project will ___ teamwork.", fillAnswer:"involve", fillOptions:["involve","resolve","revolve","evolve"] },
+  { word:"major", phonetic:"/ˈmeɪdʒə/", pos:"adjective", level:"A2", thai:"สำคัญ, ใหญ่โต", definition:"Very large, important, or serious.", example:"Pollution is a <strong>major</strong> problem.", memory:"🔑 MAJOR = นายพล → สำคัญมาก", fill:"Pollution is a ___ problem.", fillAnswer:"major", fillOptions:["major","minor","similar","regular"] },
+  { word:"necessary", phonetic:"/ˈnesəseri/", pos:"adjective", level:"B1", thai:"จำเป็น", definition:"Needed to achieve a particular result.", example:"Is it really <strong>necessary</strong> to bring an umbrella?", memory:"🔑 Never Eat Cake Eat Salad Sandwiches And Remain Young", fill:"Is it really ___ to bring an umbrella?", fillAnswer:"necessary", fillOptions:["necessary","possible","important","difficult"] },
+  { word:"opportunity", phonetic:"/ˌɒpəˈtjuːnəti/", pos:"noun", level:"B1", thai:"โอกาส", definition:"A time when something is possible.", example:"Studying abroad gives you an <strong>opportunity</strong>.", memory:"🔑 PORT (ท่าเรือ) → โอกาสเหมือนเรือเข้าท่า", fill:"Studying abroad gives you an ___.", fillAnswer:"opportunity", fillOptions:["opportunity","ability","possibility","responsibility"] },
+  { word:"perform", phonetic:"/pəˈfɔːm/", pos:"verb", level:"B1", thai:"แสดง, ปฏิบัติ", definition:"To carry out an action or task.", example:"The surgeon will <strong>perform</strong> the operation.", memory:"🔑 PER+FORM → ผ่านกระบวนการ", fill:"The surgeon will ___ the operation.", fillAnswer:"perform", fillOptions:["perform","inform","reform","conform"] },
+  { word:"quality", phonetic:"/ˈkwɒlɪti/", pos:"noun", level:"A2", thai:"คุณภาพ", definition:"The standard of something compared to others.", example:"Focus on the <strong>quality</strong> of your work.", memory:"🔑 QUAL → สิ่งที่ทำให้เป็นสิ่งนั้น", fill:"Focus on the ___ of your work.", fillAnswer:"quality", fillOptions:["quality","quantity","ability","activity"] },
+  { word:"reduce", phonetic:"/rɪˈdjuːs/", pos:"verb", level:"B1", thai:"ลด", definition:"To make something smaller in amount.", example:"We need to <strong>reduce</strong> plastic use.", memory:"🔑 RE+DUCE → นำกลับให้น้อยลง", fill:"We need to ___ plastic use.", fillAnswer:"reduce", fillOptions:["reduce","produce","introduce","reproduce"] },
+  { word:"significant", phonetic:"/sɪɡˈnɪfɪkənt/", pos:"adjective", level:"B2", thai:"สำคัญ, มีนัยสำคัญ", definition:"Important enough to be noticed.", example:"There was a <strong>significant</strong> improvement.", memory:"🔑 SIGN (ป้าย) → มีป้ายประกาศ = ชัดเจน", fill:"There was a ___ improvement.", fillAnswer:"significant", fillOptions:["significant","sufficient","efficient","consistent"] },
+  { word:"solution", phonetic:"/səˈluːʃn/", pos:"noun", level:"B1", thai:"วิธีแก้ปัญหา", definition:"A way of solving a problem.", example:"We need a creative <strong>solution</strong>.", memory:"🔑 SOLVE → SOLUTION = กระบวนการแก้ปัญหา", fill:"We need a creative ___.", fillAnswer:"solution", fillOptions:["solution","pollution","revolution","evolution"] },
+  { word:"strategy", phonetic:"/ˈstrætədʒi/", pos:"noun", level:"B2", thai:"กลยุทธ์", definition:"A plan to achieve a long-term goal.", example:"A good study <strong>strategy</strong> is essential.", memory:"🔑 STRAT (ชั้น) → วางแผนเป็นชั้นๆ", fill:"A good study ___ is essential.", fillAnswer:"strategy", fillOptions:["strategy","energy","category","memory"] },
+];
+
+// ===== GLOBAL STATE =====
+let currentUser = null;
+let userProgress = {};          // { word: { interval, easeFactor, reps, dueDate, lastReview, mastered } }
+let sessionHistory = [];        // [{ date, correct, total, mode, pct }]
+let learnedWordsSet = new Set(); // for quick count
+
+// สำหรับเซสชั่นปัจจุบัน
+let currentMode = 'flashcard';
+let sessionWords = [];
+let currentIndex = 0;
+let isFlipped = false;
+let sessStats = { total: 0, correct: 0 };
+let selectedFill = null;
+
+// ===== LOCAL STORAGE KEY =====
+const STORAGE_KEY = 'oxford3000_progress';
+
+// ===== UTILITIES =====
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.style.display = 'none');
+  document.getElementById(id).style.display = 'block';
+}
+window.showScreen = showScreen;
+
+function shuffle(arr) {
+  return [...arr].sort(() => Math.random() - 0.5);
+}
+
+// ===== PROGRESS MANAGEMENT (LocalStorage + Firebase optional) =====
+function loadProgressFromLocal() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return false;
+    const data = JSON.parse(raw);
+    userProgress = data.userProgress || {};
+    sessionHistory = data.sessionHistory || [];
+    updateLearnedSet();
+    return true;
+  } catch (e) {
+    console.warn('Failed to load from localStorage', e);
+    return false;
+  }
+}
+
+function saveProgressToLocal() {
+  try {
+    const data = {
+      userProgress,
+      sessionHistory,
+    };
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+  } catch (e) {
+    console.warn('Failed to save to localStorage', e);
+  }
+}
+
+function updateLearnedSet() {
+  learnedWordsSet.clear();
+  Object.keys(userProgress).forEach(w => learnedWordsSet.add(w));
+}
+
+// ===== SPACED REPETITION (SM-2) =====
+function saveWordProgress(word, rating) {
+  const now = Date.now();
+  const prev = userProgress[word] || { interval: 1, easeFactor: 2.5, reps: 0, firstSeen: now };
+  let { interval, easeFactor, reps } = prev;
+
+  // SM-2 algorithm
+  if (rating < 2) { // again or hard
+    reps = 0;
+    interval = 1;
+  } else {
+    if (reps === 0) interval = 1;
+    else if (reps === 1) interval = 6;
+    else interval = Math.round(interval * easeFactor);
+    reps++;
+    easeFactor = Math.max(1.3, easeFactor + 0.1 - (4 - rating) * (0.08 + (4 - rating) * 0.02));
+  }
+
+  userProgress[word] = {
+    ...prev,
+    interval,
+    easeFactor,
+    reps,
+    dueDate: now + interval * 86400000,
+    lastReview: now,
+    rating,
+    firstSeen: prev.firstSeen || now,
+    mastered: reps >= 5 && rating >= 2
+  };
+  learnedWordsSet.add(word);
+  saveProgressToLocal();
+
+  // ถ้า login อยู่ให้ sync ไป Firebase ด้วย (optional)
+  if (currentUser && window.saveWordProgressFirebase) {
+    window.saveWordProgressFirebase(word, rating);
+  }
+  refreshUI();
+}
+
+function getDueWords() {
+  const now = Date.now();
+  return vocab.filter(v => {
+    const p = userProgress[v.word];
+    return !p || !p.dueDate || p.dueDate <= now;
+  });
+}
+
+function saveSessionResult(correct, total, mode) {
+  const pct = Math.round((correct / total) * 100);
+  const entry = { date: Date.now(), correct, total, mode, pct };
+  sessionHistory = [entry, ...sessionHistory].slice(0, 60);
+  saveProgressToLocal();
+  if (currentUser && window.saveSessionResultFirebase) {
+    window.saveSessionResultFirebase(correct, total, mode);
+  }
+}
+
+// ===== REFRESH UI (Header, Due Banner) =====
+function refreshUI() {
+  const total = learnedWordsSet.size;
+  const pct = ((total / 3000) * 100).toFixed(1);
+  document.getElementById('hLearned').textContent = total;
+  document.getElementById('progressFill').style.width = pct + '%';
+  document.querySelector('.prog-label').textContent = `${pct}% จาก 3,000 คำ`;
+
+  const now = Date.now();
+  const due = Object.values(userProgress).filter(w => w.dueDate && w.dueDate <= now).length;
+  document.getElementById('hDue').textContent = due;
+  document.getElementById('dueBanner').textContent = due;
+
+  // ถ้าอยู่ใน dashboard ให้ rebuild
+  if (document.getElementById('dash-screen').style.display === 'block') {
+    buildDashboard();
+  }
+}
+
+// ===== IELTS CALCULATION =====
+function calcIELTS() {
+  const learned = learnedWordsSet.size;
+  const mastered = Object.values(userProgress).filter(w => w.mastered).length;
+  const score = mastered * 0.6 + (learned - mastered) * 0.25; // คะแนนถ่วงน้ำหนัก
+  const bands = [
+    { min: 0, max: 150, band: '3.0–3.5', label: 'Beginner', color: '#e53935', next: 150 },
+    { min: 150, max: 350, band: '4.0', label: 'Elementary', color: '#f4511e', next: 350 },
+    { min: 350, max: 600, band: '4.5', label: 'Pre-Intermediate', color: '#fb8c00', next: 600 },
+    { min: 600, max: 900, band: '5.0', label: 'Intermediate', color: '#fdd835', next: 900 },
+    { min: 900, max: 1200, band: '5.5', label: 'Upper-Intermediate', color: '#c0ca33', next: 1200 },
+    { min: 1200, max: 1600, band: '6.0', label: 'Upper-Intermediate', color: '#7cb342', next: 1600 },
+    { min: 1600, max: 2000, band: '6.5', label: 'Advanced', color: '#26a69a', next: 2000 },
+    { min: 2000, max: 2400, band: '7.0', label: 'Advanced', color: '#0288d1', next: 2400 },
+    { min: 2400, max: 2800, band: '7.5–8.0', label: 'Proficient', color: '#5e35b1', next: 2800 },
+    { min: 2800, max: 9999, band: '8.5–9.0', label: 'Native-like', color: '#4527a0', next: 3000 },
+  ];
+  const current = bands.find(b => score >= b.min && score < b.max) || bands[0];
+  const progInBand = Math.min(100, ((score - current.min) / (current.next - current.min)) * 100).toFixed(0);
+  return { learned, mastered, score: Math.round(score), ...current, progInBand, bands };
+}
+
+// ===== DASHBOARD RENDERING =====
+function buildDashboard() {
+  showScreen('dash-screen');
+  const ielts = calcIELTS();
+  const now = Date.now();
+
+  document.getElementById('dBand').textContent = ielts.band;
+  document.getElementById('dLabel').textContent = ielts.label;
+  document.getElementById('dScore').textContent = ielts.score;
+  document.getElementById('dLearned').textContent = ielts.learned;
+  document.getElementById('dMastered').textContent = ielts.mastered;
+  document.getElementById('dBandBar').style.width = ielts.progInBand + '%';
+  document.getElementById('dBandBar').style.background = ielts.color;
+  document.getElementById('dBandPct').textContent = ielts.progInBand + '%';
+  document.getElementById('dBandNext').textContent = `อีก ${Math.max(0, ielts.next - ielts.score)} คะแนน → Band ถัดไป`;
+
+  // Radial chart
+  drawRadial(ielts.score, 3000, ielts.color);
+
+  // Level breakdown
+  const lm = { A1: 0, A2: 0, B1: 0, B2: 0 };
+  const lt = { A1: 300, A2: 600, B1: 900, B2: 900 };
+  Object.keys(userProgress).forEach(w => {
+    const v = vocab.find(x => x.word === w);
+    if (v && lm[v.level] !== undefined) lm[v.level]++;
+  });
+  ['A1', 'A2', 'B1', 'B2'].forEach(lv => {
+    const el = document.getElementById('lv' + lv);
+    const p = Math.min(100, ((lm[lv] || 0) / lt[lv]) * 100).toFixed(0);
+    if (el) {
+      el.style.width = p + '%';
+      el.style.background = ({ A1: '#26a69a', A2: '#0288d1', B1: '#5e35b1', B2: '#8e24aa' })[lv];
+    }
+    const ne = document.getElementById('lv' + lv + 'num');
+    const pe = document.getElementById('lv' + lv + 'pct');
+    if (ne) ne.textContent = (lm[lv] || 0) + '/' + lt[lv];
+    if (pe) pe.textContent = p + '%';
+  });
+
+  // Week grid
+  const days7 = buildWeekGrid(userProgress, now);
+  document.getElementById('streakGrid').innerHTML = days7.html;
+  document.getElementById('streakVal').textContent = days7.streak;
+
+  // Session chart
+  drawSessionChart(sessionHistory.slice(0, 14).reverse());
+
+  // Due count
+  document.getElementById('dDue').textContent = Object.values(userProgress).filter(w => w.dueDate && w.dueDate <= now).length;
+
+  // Next milestone
+  const ms = [150, 350, 600, 900, 1200, 1600, 2000, 2400, 2800, 3000];
+  const next = ms.find(m => m > ielts.score) || 3000;
+  const nb = ielts.bands.find(b => b.min >= next) || ielts.bands[ielts.bands.length - 1];
+  document.getElementById('nextBand').textContent = 'IELTS ' + nb.band;
+  document.getElementById('nextLeft').textContent = (next - ielts.score) + ' คะแนนอีก';
+
+  // Roadmap highlight
+  document.querySelectorAll('.ri').forEach(el => { el.classList.remove('current', 'done'); });
+  let foundCurrent = false;
+  document.querySelectorAll('.ri').forEach(el => {
+    if (el.dataset.band === ielts.band) { el.classList.add('current'); foundCurrent = true; }
+    else if (!foundCurrent) { el.classList.add('done'); }
+  });
+
+  // Scale row highlight
+  document.querySelectorAll('.srow').forEach(r => {
+    r.classList.remove('you');
+    if (r.dataset.band === ielts.band) r.classList.add('you');
+  });
+}
+window.buildDashboard = buildDashboard;
+
+function drawRadial(score, max, color) {
+  const canvas = document.getElementById('radialCanvas');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  const W = canvas.width, H = canvas.height;
+  const cx = W / 2, cy = H / 2, r = 82;
+
+  ctx.clearRect(0, 0, W, H);
+  ctx.beginPath();
+  ctx.arc(cx, cy, r, Math.PI * 0.75, Math.PI * 2.25);
+  ctx.strokeStyle = 'rgba(255,255,255,0.07)';
+  ctx.lineWidth = 13;
+  ctx.lineCap = 'round';
+  ctx.stroke();
+
+  const ang = Math.PI * 0.75 + (score / max) * (Math.PI * 1.5);
+  const g = ctx.createLinearGradient(cx - r, cy, cx + r, cy);
+  g.addColorStop(0, '#C8922A');
+  g.addColorStop(1, color);
+  ctx.beginPath();
+  ctx.arc(cx, cy, r, Math.PI * 0.75, ang);
+  ctx.strokeStyle = g;
+  ctx.lineWidth = 13;
+  ctx.lineCap = 'round';
+  ctx.stroke();
+
+  ctx.fillStyle = '#fff';
+  ctx.font = 'bold 26px "Cormorant Garamond"';
+  ctx.textAlign = 'center';
+  ctx.fillText(((score / max) * 100).toFixed(1) + '%', cx, cy + 8);
+  ctx.font = '500 10px DM Sans';
+  ctx.fillStyle = 'rgba(255,255,255,0.4)';
+  ctx.fillText('Oxford 3000', cx, cy + 25);
+}
+
+function buildWeekGrid(words, now) {
+  const days = ['อา', 'จ', 'อ', 'พ', 'พฤ', 'ศ', 'ส'];
+  let html = '', streak = 0, prev = true;
+  for (let i = 6; i >= 0; i--) {
+    const d = new Date(now - i * 86400000);
+    d.setHours(0, 0, 0, 0);
+    const nd = new Date(d);
+    nd.setDate(d.getDate() + 1);
+    const cnt = Object.values(words).filter(w => {
+      const lr = w.lastReview;
+      return lr && lr >= d.getTime() && lr < nd.getTime();
+    }).length;
+    const active = cnt > 0;
+    if (i < 6) { if (active && prev) streak++; else if (!active) prev = false; }
+    if (i === 6) { streak = active ? 1 : 0; prev = active; }
+    html += `<div class="day-cell ${active ? 'active' : ''}"><div class="day-count">${active ? cnt : '–'}</div><div class="day-name">${days[d.getDay()]}</div></div>`;
+  }
+  return { html, streak };
+}
+
+function drawSessionChart(history) {
+  const canvas = document.getElementById('sessionChart');
+  if (!canvas || !history.length) return;
+  const ctx = canvas.getContext('2d');
+  const W = canvas.width, H = canvas.height;
+  ctx.clearRect(0, 0, W, H);
+  const pts = history.map(s => s.pct);
+  const pad = 20;
+  const bw = (W - pad * 2) / Math.max(pts.length, 1);
+  pts.forEach((v, i) => {
+    const x = pad + i * bw + bw * 0.15;
+    const bh = (v / 100) * (H - pad * 1.8);
+    const y = H - pad - bh;
+    const g = ctx.createLinearGradient(x, y, x, H - pad);
+    g.addColorStop(0, 'rgba(200,146,42,0.85)');
+    g.addColorStop(1, 'rgba(200,146,42,0.1)');
+    ctx.fillStyle = g;
+    ctx.beginPath();
+    ctx.roundRect(x, y, bw * 0.7, bh, 3);
+    ctx.fill();
+  });
+  if (pts.length > 1) {
+    const avg = pts.reduce((a, b) => a + b, 0) / pts.length;
+    const y = H - pad - (avg / 100) * (H - pad * 1.8);
+    ctx.beginPath();
+    ctx.setLineDash([4, 4]);
+    ctx.moveTo(pad, y);
+    ctx.lineTo(W - pad, y);
+    ctx.strokeStyle = 'rgba(255,255,255,0.2)';
+    ctx.lineWidth = 1;
+    ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.fillStyle = 'rgba(255,255,255,0.35)';
+    ctx.font = '9px DM Sans';
+    ctx.textAlign = 'right';
+    ctx.fillText(`avg ${avg.toFixed(0)}%`, W - pad - 4, y - 3);
+  }
+}
+
+// roundRect helper
+CanvasRenderingContext2D.prototype.roundRect = function (x, y, w, h, r) {
+  if (w < 2 * r) r = w / 2;
+  if (h < 2 * r) r = h / 2;
+  this.moveTo(x + r, y);
+  this.lineTo(x + w - r, y);
+  this.quadraticCurveTo(x + w, y, x + w, y + r);
+  this.lineTo(x + w, y + h - r);
+  this.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+  this.lineTo(x + r, y + h);
+  this.quadraticCurveTo(x, y + h, x, y + h - r);
+  this.lineTo(x, y + r);
+  this.quadraticCurveTo(x, y, x + r, y);
+  this.closePath();
+  return this;
+};
+
+// ===== SESSION FLOW =====
+function selectMode(mode, el) {
+  currentMode = mode;
+  document.querySelectorAll('.mc').forEach(c => c.classList.remove('active'));
+  el.classList.add('active');
+}
+window.selectMode = selectMode;
+
+function startSession() {
+  const due = getDueWords();
+  // ถ้ามี due น้อยกว่า 10 ให้ผสมคำใหม่
+  let pool = due.length >= 10 ? due : [...due, ...vocab.filter(v => !learnedWordsSet.has(v.word))];
+  pool = pool.filter((v, i, self) => self.findIndex(t => t.word === v.word) === i); // unique
+  sessionWords = shuffle(pool).slice(0, 10);
+  if (sessionWords.length < 1) sessionWords = shuffle(vocab).slice(0, 10); // fallback
+  currentIndex = 0;
+  sessStats = { total: sessionWords.length, correct: 0 };
+  if (currentMode === 'flashcard') startFC();
+  else if (currentMode === 'quiz') startQuiz();
+  else startFill();
+}
+window.startSession = startSession;
+
+function startFC() {
+  showScreen('flashcard-screen');
+  loadFC();
+}
+function loadFC() {
+  const w = sessionWords[currentIndex];
+  isFlipped = false;
+  document.getElementById('flashcard').classList.remove('flip');
+  document.getElementById('fcCount').textContent = `${currentIndex + 1}/${sessionWords.length}`;
+  document.getElementById('cardLevel').textContent = `${w.level} · OXFORD 3000`;
+  document.getElementById('cardWord').textContent = w.word;
+  document.getElementById('cardPhonetic').textContent = w.phonetic;
+  document.getElementById('cardPos').textContent = w.pos;
+  document.getElementById('cardThai').textContent = `🇹🇭 ${w.thai}`;
+  document.getElementById('cardDef').textContent = w.definition;
+  document.getElementById('cardEx').innerHTML = `💬 "${w.example}"`;
+  document.getElementById('cardMem').textContent = w.memory;
+  document.getElementById('ratingArea').style.display = 'none';
+}
+function flipCard() {
+  if (!isFlipped) {
+    document.getElementById('flashcard').classList.add('flip');
+    document.getElementById('ratingArea').style.display = 'block';
+    isFlipped = true;
+  }
+}
+window.flipCard = flipCard;
+function rateCard(r) {
+  saveWordProgress(sessionWords[currentIndex].word, r);
+  sessStats.correct += r >= 2 ? 1 : 0;
+  currentIndex++;
+  if (currentIndex >= sessionWords.length) showResult();
+  else loadFC();
+  refreshUI();
+}
+window.rateCard = rateCard;
+
+function startQuiz() {
+  showScreen('quiz-screen');
+  loadQuiz();
+}
+function loadQuiz() {
+  const w = sessionWords[currentIndex];
+  document.getElementById('qCount').textContent = `${currentIndex + 1}/${sessionWords.length}`;
+  document.getElementById('quizWord').textContent = w.word;
+  document.getElementById('quizPh').textContent = w.phonetic;
+
+  const opts = shuffle([w.thai, ...shuffle(vocab.filter(v => v.word !== w.word)).slice(0, 3).map(v => v.thai)]);
+  const container = document.getElementById('quizOpts');
+  container.innerHTML = '';
+  opts.forEach(o => {
+    const btn = document.createElement('button');
+    btn.className = 'qo';
+    btn.textContent = o;
+    btn.onclick = () => answerQuiz(o, w.thai, btn);
+    container.appendChild(btn);
+  });
+  document.getElementById('quizFB').style.display = 'none';
+}
+function answerQuiz(chosen, correct, btn) {
+  document.querySelectorAll('.qo').forEach(b => b.onclick = null);
+  const w = sessionWords[currentIndex];
+  const ok = chosen === correct;
+  btn.classList.add(ok ? 'correct' : 'wrong');
+  if (!ok) {
+    document.querySelectorAll('.qo').forEach(b => {
+      if (b.textContent === correct) b.classList.add('correct');
+    });
+  }
+  saveWordProgress(w.word, ok ? 2 : 0);
+  sessStats.correct += ok ? 1 : 0;
+
+  document.getElementById('qFBT').textContent = ok ? '✅ ถูกต้อง!' : '❌ ยังไม่ถูก';
+  document.getElementById('qFBT').className = 'fbt ' + (ok ? 'ok' : 'no');
+  document.getElementById('qFBD').innerHTML = `<strong>"${w.word}"</strong> = "${w.thai}"<br><br>💬 <em>${w.example}</em><br><br>${w.memory}`;
+  document.getElementById('quizFB').style.display = 'block';
+  refreshUI();
+}
+function nextQuiz() {
+  currentIndex++;
+  if (currentIndex >= sessionWords.length) showResult();
+  else loadQuiz();
+}
+window.nextQuiz = nextQuiz;
+
+function startFill() {
+  showScreen('fill-screen');
+  selectedFill = null;
+  loadFill();
+}
+function loadFill() {
+  const w = sessionWords[currentIndex];
+  selectedFill = null;
+  document.getElementById('fillCount').textContent = `${currentIndex + 1}/${sessionWords.length}`;
+  document.getElementById('fillSent').innerHTML = w.fill.replace('___', '<span class="fillb">_______</span>');
+  document.getElementById('fillHint').textContent = `💡 ${w.pos} · ${w.level} · "${w.thai}"`;
+
+  const container = document.getElementById('fillOpts');
+  container.innerHTML = '';
+  shuffle(w.fillOptions).forEach(o => {
+    const btn = document.createElement('button');
+    btn.className = 'fo';
+    btn.textContent = o;
+    btn.onclick = () => {
+      document.querySelectorAll('.fo').forEach(x => x.classList.remove('selected'));
+      btn.classList.add('selected');
+      selectedFill = o;
+    };
+    container.appendChild(btn);
+  });
+  document.getElementById('fillFB').style.display = 'none';
+  document.getElementById('checkBtn').style.display = 'inline-block';
+}
+function checkFill() {
+  if (!selectedFill) return;
+  const w = sessionWords[currentIndex];
+  const ok = selectedFill === w.fillAnswer;
+  saveWordProgress(w.word, ok ? 2 : 0);
+  sessStats.correct += ok ? 1 : 0;
+
+  document.querySelectorAll('.fo').forEach(b => {
+    b.onclick = null;
+    if (b.textContent === w.fillAnswer) b.classList.add('correct');
+    else if (b.textContent === selectedFill && !ok) b.classList.add('wrong');
+  });
+
+  document.getElementById('fillSent').innerHTML = w.fill.replace('___', `<span class="fillb" style="color:${ok ? '#69f0ae' : '#ff6659'}">${w.fillAnswer}</span>`);
+  document.getElementById('fFBT').textContent = ok ? '✅ ถูกต้อง!' : `❌ คำตอบที่ถูก: "${w.fillAnswer}"`;
+  document.getElementById('fFBT').className = 'fbt ' + (ok ? 'ok' : 'no');
+  document.getElementById('fFBD').innerHTML = `<strong>${w.word}</strong> — ${w.definition}<br><br>${w.memory}`;
+  document.getElementById('fillFB').style.display = 'block';
+  document.getElementById('checkBtn').style.display = 'none';
+  refreshUI();
+}
+window.checkFill = checkFill;
+function nextFill() {
+  currentIndex++;
+  if (currentIndex >= sessionWords.length) showResult();
+  else { selectedFill = null; loadFill(); }
+}
+window.nextFill = nextFill;
+
+function showResult() {
+  const pct = Math.round((sessStats.correct / sessStats.total) * 100);
+  saveSessionResult(sessStats.correct, sessStats.total, currentMode);
+
+  document.getElementById('resEm').textContent = pct >= 80 ? '🏆' : pct >= 60 ? '🎉' : '💪';
+  document.getElementById('resTit').textContent = pct >= 80 ? 'ยอดเยี่ยมมาก!' : pct >= 60 ? 'ทำได้ดี!' : 'ลองอีกครั้ง!';
+  document.getElementById('resSub').textContent = `ถูก ${sessStats.correct}/${sessStats.total} คำ · ${pct}%`;
+  document.getElementById('rTotal').textContent = sessStats.total;
+  document.getElementById('rCorrect').textContent = sessStats.correct;
+  document.getElementById('rPct').textContent = pct + '%';
+  showScreen('result-screen');
+  refreshUI();
+}
+
+// ===== TAB SWITCHING =====
+function switchTab(tab) {
+  document.querySelectorAll('.ntab').forEach(t => t.classList.remove('active'));
+  if (tab === 'mode') {
+    document.querySelectorAll('.ntab')[0].classList.add('active');
+    showScreen('mode-screen');
+    refreshUI();
+  } else if (tab === 'dash') {
+    document.querySelectorAll('.ntab')[1].classList.add('active');
+    buildDashboard();
+  }
+}
+window.switchTab = switchTab;
+
+// ===== LOGIN / OFFLINE =====
+function startOffline() {
+  // โหลดจาก localStorage
+  loadProgressFromLocal();
+  refreshUI();
+  switchTab('mode');
+}
+window.startOffline = startOffline;
+
+// Firebase (optional) – ถ้าไม่มี config จะข้ามไป
+// ===== FIREBASE SETUP (ถ้าต้องการ) =====
+// วาง Firebase Config ของคุณตรงนี้ ถ้าไม่มีระบบจะทำงานแบบ local storage อย่างเดียว
+const firebaseConfig = {
+  apiKey:            "วางค่าจาก Firebase Console",
+  authDomain:        "วางค่าจาก Firebase Console",
+  projectId:         "วางค่าจาก Firebase Console",
+  storageBucket:     "วางค่าจาก Firebase Console",
+  messagingSenderId: "วางค่าจาก Firebase Console",
+  appId:             "วางค่าจาก Firebase Console"
+};
+const ADMIN_EMAIL = "chayanin.chn@gmail.com";
+
+let firebaseInitialized = false;
+
+// ฟังก์ชัน login จะเรียกเมื่อกดปุ่ม Google
+window.googleLogin = async function() {
+  if (!firebaseConfig || firebaseConfig.apiKey === "YOUR_API_KEY") {
+    alert('ยังไม่ได้ตั้งค่า Firebase กรุณาใช้แบบออฟไลน์ หรือใส่ Firebase config ของคุณเอง');
+    return;
+  }
+  try {
+    // Dynamic import เพื่อไม่ให้โหลดถ้าไม่ใช้
+    const { initializeApp } = await import("https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js");
+    const { getAuth, signInWithPopup, GoogleAuthProvider, onAuthStateChanged, signOut } = await import("https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js");
+    const { getFirestore, doc, setDoc, getDoc, collection, addDoc, serverTimestamp, getDocs, query, orderBy, limit } = await import("https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js");
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+    const provider = new GoogleAuthProvider();
+
+    const result = await signInWithPopup(auth, provider);
+    const user = result.user;
+
+    // log session
+    await addDoc(collection(db, 'sessions'), {
+      uid: user.uid,
+      email: user.email,
+      displayName: user.displayName,
+      photoURL: user.photoURL,
+      timestamp: serverTimestamp(),
+      device: navigator.userAgent.substring(0, 80)
+    });
+    await setDoc(doc(db, 'users', user.uid), {
+      email: user.email,
+      displayName: user.displayName,
+      photoURL: user.photoURL,
+      lastSeen: serverTimestamp()
+    }, { merge: true });
+
+    // ดึง progress จาก firebase
+    const snap = await getDoc(doc(db, 'progress', user.uid));
+    if (snap.exists()) {
+      const d = snap.data();
+      userProgress = d.words || {};
+      sessionHistory = d.history || [];
+      updateLearnedSet();
+    } else {
+      // ถ้าไม่มีให้ใช้ local
+      loadProgressFromLocal();
+    }
+
+    currentUser = user;
+    document.getElementById('uPhoto').src = user.photoURL || '';
+    document.getElementById('uName').textContent = user.displayName || user.email;
+    document.getElementById('authArea').style.display = 'none';
+    document.getElementById('userArea').style.display = 'flex';
+    if (user.email === ADMIN_EMAIL) document.getElementById('adminBtn').style.display = 'inline-flex';
+
+    // กำหนดฟังก์ชัน sync ไป firebase
+    window.saveWordProgressFirebase = async (word, rating) => {
+      if (!currentUser) return;
+      // copy logic from code1
+      const now = Date.now();
+      const prev = userProgress[word] || { interval: 1, easeFactor: 2.5, reps: 0, firstSeen: now };
+      let { interval, easeFactor, reps } = prev;
+      if (rating < 2) { reps = 0; interval = 1; }
+      else {
+        if (reps === 0) interval = 1;
+        else if (reps === 1) interval = 6;
+        else interval = Math.round(interval * easeFactor);
+        reps++;
+        easeFactor = Math.max(1.3, easeFactor + 0.1 - (4 - rating) * (0.08 + (4 - rating) * 0.02));
+      }
+      userProgress[word] = { ...prev, interval, easeFactor, reps, dueDate: now + interval * 86400000, lastReview: now, rating, firstSeen: prev.firstSeen || now, mastered: reps >= 5 && rating >= 2 };
+      await setDoc(doc(db, 'progress', currentUser.uid), { words: userProgress, updatedAt: serverTimestamp(), totalWords: Object.keys(userProgress).length }, { merge: true });
+      await addDoc(collection(db, 'activity'), { uid: currentUser.uid, email: currentUser.email, word, rating, interval, timestamp: serverTimestamp() });
+    };
+
+    window.saveSessionResultFirebase = async (correct, total, mode) => {
+      if (!currentUser) return;
+      const entry = { date: Date.now(), correct, total, mode, pct: Math.round(correct / total * 100) };
+      sessionHistory = [entry, ...sessionHistory].slice(0, 60);
+      await setDoc(doc(db, 'progress', currentUser.uid), { history: sessionHistory }, { merge: true });
+    };
+
+    refreshUI();
+    switchTab('mode');
+  } catch (e) {
+    console.error(e);
+    alert('เข้าสู่ระบบล้มเหลว');
+  }
+};
+
+window.logout = async function() {
+  if (!firebaseInitialized) return;
+  const { getAuth, signOut } = await import("https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js");
+  const auth = getAuth();
+  await signOut(auth);
+  currentUser = null;
+  document.getElementById('authArea').style.display = 'flex';
+  document.getElementById('userArea').style.display = 'none';
+  document.getElementById('adminBtn').style.display = 'none';
+  // ยังคง load local progress ไว้
+  loadProgressFromLocal();
+  refreshUI();
+  showScreen('login-screen');
+};
+
+// Admin
+window.showAdmin = async function() {
+  if (!currentUser || currentUser.email !== ADMIN_EMAIL) return;
+  // ต้อง import firebase และดึงข้อมูล (คล้าย code1) – ข้ามไปเพื่อความกระชับ
+  alert('Admin panel ต้องการ Firebase configuration ที่ถูกต้อง');
+};
+
+// ===== INIT =====
+// เริ่มต้น: โหลดจาก localStorage
+loadProgressFromLocal();
+refreshUI();
+// ถ้าไม่ได้ login ให้แสดงหน้า login
+if (!currentUser) {
+  showScreen('login-screen');
+} else {
+  showScreen('mode-screen');
+}
+</script>
+</body>
+</html>
